@@ -32,11 +32,26 @@ namespace Komp1JWT.Controllers
         }
 
         [HttpGet("GiveStats")]
-        public async Task<ActionResult> GiveStats(AssetCategoryDTO AssetCategoryDto)
+        public async Task<ActionResult<IEnumerable<AssetCategoryDTO>>> GiveStats()
         {
             try
             {
-                var command = new GiveStatsCommand {  };
+                var command = new GiveStatsCommand {};
+                await mediator.SendAsync(command);
+            }
+            catch (Exception e)
+            {
+                return BadRequest(e.Message);
+            }
+            return Ok();
+        }
+
+        [HttpPatch("CategoryRestore")]
+        public async Task<ActionResult> CategoryRestore(AssetCategoryIdDTO AssetCategoryIdDto)
+        {
+            try
+            {
+                var command = new CategoryRestoreCommand { AssetCategoryIdDto = AssetCategoryIdDto };
                 await mediator.SendAsync(command);
             }
             catch (Exception e)
