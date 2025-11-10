@@ -46,5 +46,53 @@ namespace Komp1JWT.Controllers
             }
             return Ok();
         }
+
+        [HttpGet("inventory/inventoryNumber")]
+        public async Task<ActionResult<AssetDTO>> GetByInventoryNumber(AssetDTO AssetDTO)
+        {
+            try
+            {
+                var command = new GetByInventoryNumberCommand { AssetDTO = AssetDTO };
+                await mediator.SendAsync(command);
+            }
+            catch (Exception e)
+            {
+                return BadRequest(e.Message);
+            }
+            return Ok();
+        }
+
+        [HttpGet("my")]
+        public async Task<ActionResult<IEnumerable<AssetDTO>>> GetMyAssets()
+        {
+            try
+            {
+                string userSid = User.FindFirst("UserSid")?.Value;
+                var command = new GetMyAssetsCommand { userSid = userSid };
+                await mediator.SendAsync(command);
+            }
+            catch (Exception e)
+            {
+                return BadRequest(e.Message);
+            }
+            return Ok();
+        }
+
+        [HttpPut("{id}/relocate")]
+        public async Task<ActionResult> RelocateAsset(RelocateAssetDTO relocateDto)
+        {
+            try
+            {
+                string userSid = User.FindFirst("UserSid").Value;
+
+                var command = new RelocateAssetCommand { relocateAssetDTO = relocateDto };
+                await mediator.SendAsync(command);
+                return Ok();
+            }
+            catch (Exception e)
+            {
+                return BadRequest(e.Message);
+            }
+        }
     }
 }
